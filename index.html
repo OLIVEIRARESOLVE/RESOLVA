@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RESOLVA — Seu próximo passo começa aqui</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080d18;color:#fff;font-family:Arial,sans-serif}
+header{padding:24px 8%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:25px;font-weight:900;letter-spacing:3px;color:#65e6c2}
+.tag{color:#9ba8bc;font-size:13px}
+main{max-width:850px;margin:65px auto;padding:25px}
+h1{font-size:clamp(38px,7vw,65px);line-height:1.05;margin:15px 0}
+h1 span{color:#65e6c2}
+p{color:#aab5c7;line-height:1.7}
+.card{background:#111a2b;border:1px solid #26344b;border-radius:18px;padding:28px;margin-top:35px}
+label{display:block;margin:20px 0 9px;font-weight:bold}
+input,select{width:100%;padding:15px;border-radius:9px;border:1px solid #34445e;background:#0b1322;color:white;font-size:16px}
+button{width:100%;padding:16px;margin-top:25px;background:#65e6c2;color:#07131b;border:0;border-radius:9px;font-size:17px;font-weight:bold;cursor:pointer}
+#resultado{display:none;margin-top:25px;padding:22px;background:#0b1322;border-radius:12px}
+footer{text-align:center;color:#64748b;padding:30px;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">RESOLVA.</div>
+<div class="tag">INTELIGÊNCIA PARA SUA EVOLUÇÃO</div>
+</header>
+<main>
+<p>SEU FUTURO NÃO PRECISA SER UM CHUTE.</p>
+<h1>Descubra seu próximo <span>passo.</span></h1>
+<p>Conte um pouco sobre você. O RESOLVA vai ajudar a organizar suas ideias e construir um caminho para alcançar seus objetivos financeiros.</p>
+
+<div class="card">
+<h2>Vamos começar?</h2>
+<p>Responda algumas perguntas para conhecer seu ponto de partida.</p>
+
+<form id="formulario">
+<label>Como podemos te chamar?</label>
+<input id="nome" placeholder="Seu nome" required>
+
+<label>Qual sua idade?</label>
+<input id="idade" type="number" min="13" max="100" placeholder="Sua idade" required>
+
+<label>Como está sua experiência com renda digital?</label>
+<select id="experiencia">
+<option>Estou começando do zero</option>
+<option>Já conheço um pouco</option>
+<option>Já trabalho com marketing digital</option>
+</select>
+
+<label>Qual seu principal objetivo?</label>
+<select id="objetivo">
+<option>Conseguir minha primeira renda online</option>
+<option>Aumentar minha renda atual</option>
+<option>Construir um negócio digital</option>
+<option>Encontrar novas oportunidades</option>
+</select>
+
+<label>Quanto tempo você tem disponível por dia?</label>
+<select id="tempo">
+<option>1 hora</option>
+<option>2 a 3 horas</option>
+<option>4 a 5 horas</option>
+<option>Mais de 5 horas</option>
+</select>
+
+<button type="submit">CONSTRUIR MEU CAMINHO →</button>
+</form>
+
+<div id="resultado">
+<h2 id="titulo"></h2>
+<p id="mensagem"></p>
+<p><strong>Seu próximo passo:</strong> comece identificando uma habilidade que você pode desenvolver e transformar em serviço ou produto.</p>
+</div>
+</div>
+</main>
+<footer>RESOLVA © 2026 — Um passo de cada vez.</footer>
+
+<script>
+document.getElementById("formulario").addEventListener("submit",function(e){
+e.preventDefault();
+const nome=document.getElementById("nome").value;
+const experiencia=document.getElementById("experiencia").value;
+const objetivo=document.getElementById("objetivo").value;
+const tempo=document.getElementById("tempo").value;
+document.getElementById("titulo").textContent="Vamos começar, "+nome+"!";
+document.getElementById("mensagem").textContent="Você informou que: "+experiencia+". Seu objetivo é "+objetivo.toLowerCase()+" e você tem "+tempo+" por dia. Este é um primeiro direcionamento demonstrativo. O próximo passo será desenvolver um plano personalizado.";
+document.getElementById("resultado").style.display="block";
+});
+</script>
+</body>
+</html>
